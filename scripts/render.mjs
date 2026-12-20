@@ -17,6 +17,9 @@ const W = 1080, H = 1350;
 
 const brand = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand.json'), 'utf8'));
 const css = fs.readFileSync(path.join(ROOT, 'templates', 'card.css'), 'utf8');
+// brand.json 의 theme 이 "premium" 이면 고급 테마(templates/premium.css)를 덧씌운다
+const premium = brand.theme === 'premium';
+const premiumCss = premium ? fs.readFileSync(path.join(ROOT, 'templates', 'premium.css'), 'utf8') : '';
 const require = createRequire(import.meta.url);
 const fontDir = path.join(path.dirname(require.resolve('pretendard/package.json')), 'dist/web/static/woff2');
 
@@ -142,6 +145,12 @@ function slideBody(s) {
   }
 }
 
+function serifFonts() {
+  const dir = path.join(path.dirname(require.resolve('@fontsource/noto-serif-kr/package.json')), 'files');
+  return [700, 900].flatMap((w) => ['latin', 'korean'].map((sub) =>
+    `@font-face{font-family:'Noto Serif KR';font-weight:${w};src:url('${pathToFileURL(path.join(dir, `noto-serif-kr-${sub}-${w}-normal.woff2`)).href}') format('woff2');}`)).join('');
+}
+
 function slideHtml(post, s, i, n) {
   // 표지 색: brand.json 의 coverPattern 이 "alternate" 면 짝수 Day 는 크림색 표지 (피드 체크무늬용)
   const lightCover = post.coverTheme ? post.coverTheme === 'light' : brand.coverPattern === 'alternate' && Number.isInteger(post.day) && post.day % 2 === 0 && post.day > 0;
@@ -151,9 +160,11 @@ function slideHtml(post, s, i, n) {
   const font = (w, f) => `@font-face{font-family:'Pretendard';font-weight:${w};src:url('${pathToFileURL(path.join(fontDir, `Pretendard-${f}.woff2`)).href}') format('woff2');}`;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
     ${font(400, 'Regular')}${font(500, 'Medium')}${font(600, 'SemiBold')}${font(700, 'Bold')}${font(800, 'ExtraBold')}${font(900, 'Black')}
-    :root{${vars}} ${css}</style></head><body>
+    ${premium ? serifFonts() : ''}
+    :root{${vars}} ${css} ${premiumCss}</style></head><body>
     <div class="slide type-${s.type} ${dark ? 'dark' : 'light'}">
-      <header><span class="chip">${md(s.type === 'cover' ? brand.accountName : (post.series || brand.accountName))}</span><span class="pg">${n > 1 ? `${i + 1} / ${n}` : ''}</span></header>
+      <header><span class="chip">${md(s.type === 'cover' ? brand.accountName : (post.series || brand.accountName))}</span>${premium && Number.isInteger(post.day) && post.day > 0 ? `<span class="issue">No. ${String(post.day).padStart(2, '0')}</span>` : ''}<span class="pg">${n > 1 ? (premium ? `${String(i + 1).padStart(2, '0')} — ${String(n).padStart(2, '0')}` : `${i + 1} / ${n}`) : ''}</span></header>
+      ${premium && s.type === 'cover' && Number.isInteger(post.day) && post.day > 0 ? `<div class="cover-no">${String(post.day).padStart(2, '0')}</div>` : ''}
       <main><div class="inner">${slideBody(s)}</div></main>
       <footer><span class="handle">${esc(brand.handle)}</span><span class="cta">${i === n - 1 ? '저장 · 공유로 가족에게 알려 주세요' : md(brand.footerText)}</span></footer>
     </div></body></html>`;

@@ -1,0 +1,83 @@
+/* 프리미엄 테마: 잡지(에디토리얼) 느낌. card.css 위에 덧씌운다.
+   brand.json 에 "theme": "premium" 일 때만 적용. */
+:root {
+  --primary: #123F3A; --primaryDeep: #0B2C28; --bg: #F4EFE4; --card: #FFFDF8;
+  --ink: #1C2422; --sub: #6C6E66; --line: #DCD2BF;
+  --accent: #9C7436; --highlightOnDark: #D9BC82;
+  --good: #3D7F5C; --warn: #B8842F; --bad: #A9503D;
+  --serif: 'Noto Serif KR', 'Pretendard', serif;
+}
+
+.slide { padding: 84px 96px 72px; }
+
+/* 액자처럼 얇은 금색 테두리 */
+.slide::marker { content: none; }
+.slide > header, .slide > main, .slide > footer { position: relative; z-index: 2; }
+.slide.dark::before { content: ''; position: absolute; inset: 34px; right: 34px; top: 34px; width: auto; height: auto; border-radius: 0; background: none; border: 1.5px solid rgba(217, 188, 130, .55); opacity: 1; }
+.slide.dark::after { display: none; }
+.slide.light::after { content: ''; position: absolute; inset: 34px; border: 1.5px solid var(--line); pointer-events: none; }
+.type-cover.light::before { display: none; }
+
+/* 머리글: 시리즈 · 호수 · 쪽수 */
+header { height: 44px; gap: 24px; justify-content: flex-start; }
+.chip, .dark .chip { background: none; padding: 0; border-radius: 0; color: var(--accent); font-size: 22px; font-weight: 700; letter-spacing: .22em; }
+.dark .chip { color: var(--highlightOnDark); }
+.issue { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--sub); letter-spacing: .06em; }
+.dark .issue { color: rgba(255,255,255,.6); }
+.pg { margin-left: auto; font-family: var(--serif); font-size: 22px; letter-spacing: .1em; }
+
+footer { border-top: 1px solid var(--line); font-size: 21px; font-weight: 600; letter-spacing: .08em; height: 48px; padding-top: 16px; }
+.dark footer { border-color: rgba(217, 188, 130, .35); }
+
+/* 제목: 세리프 + 금색 짧은 밑줄 */
+h2, .cover-title, .p-title, .q-text { font-family: var(--serif); font-weight: 900; letter-spacing: -0.01em; }
+h2 { font-size: 58px; line-height: 1.38; margin-bottom: 40px; }
+h2::after { content: ''; display: block; width: 56px; height: 3px; background: var(--accent); margin-top: 26px; }
+.dark h2::after { background: var(--highlightOnDark); }
+.label { font-size: 22px; letter-spacing: .2em; color: var(--accent); }
+em { color: var(--accent); }
+.dark em { color: var(--highlightOnDark); }
+
+/* 본문은 조금 작게, 행간 넉넉하게 */
+.body p { font-size: 36px; line-height: 1.75; color: #2C3431; }
+.note { background: none; border-left: 3px solid var(--accent); border-radius: 0; padding: 6px 0 6px 28px; font-size: 29px; color: var(--sub); }
+
+/* 표지 */
+.type-cover main { padding-bottom: 20px; }
+.cover-tag { font-size: 24px; letter-spacing: .24em; color: var(--highlightOnDark); margin-bottom: 34px; }
+.type-cover.light .cover-tag { color: var(--accent); }
+.cover-title { font-size: 92px; line-height: 1.28; margin-bottom: 40px; }
+.cover-sub { font-size: 34px; line-height: 1.65; }
+.swipe { margin-top: 56px; font-size: 22px; letter-spacing: .2em; }
+.cover-no { position: absolute; right: 96px; top: 150px; font-family: var(--serif); font-size: 250px; font-weight: 900; line-height: 1; color: rgba(255,255,255,.07); }
+.light .cover-no { color: rgba(18,63,58,.07); }
+
+/* 카드형 요소: 그림자 대신 얇은 선, 덜 둥글게 */
+.items li, .row, .ing, .p-step, .ox div { box-shadow: none; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); }
+.items { gap: 18px; }
+.items li { padding: 28px 32px; }
+.items .num, .steps .num, .p-n { background: none; color: var(--accent); border: 1.5px solid var(--accent); font-family: var(--serif); font-weight: 900; }
+.items.check .num { background: none; color: var(--good); border-color: var(--good); }
+.items strong { font-size: 36px; }
+.items span:not(.num) { font-size: 29px; }
+.row { border-left: 6px solid var(--line); }
+.row-label, .row-value { font-size: 36px; }
+.mf { border-radius: 10px; border: 1.5px solid var(--line); }
+.mf.myth { background: #F6E9E4; } .mf.fact { background: #E7F0EA; }
+.mf-text { font-size: 42px; font-family: var(--serif); font-weight: 700; line-height: 1.55; }
+.col { border-radius: 10px; border: 1.5px solid var(--line); }
+.col.left { background: #EFE9DD; } .col.right { background: #E4EEE8; }
+.col li { font-size: 32px; }
+
+/* 마지막 장 */
+.summary li { font-size: 36px; }
+.tick { background: none; border: 1.5px solid var(--highlightOnDark); color: var(--highlightOnDark); }
+.question { background: none; border: 1.5px solid rgba(217,188,130,.5); border-radius: 10px; font-size: 32px; }
+.end-meta { font-size: 22px; }
+
+/* 포스터 · 퀴즈 */
+.p-tag { background: none; padding: 0; border-radius: 0; letter-spacing: .2em; font-size: 22px; color: var(--accent); }
+.dark.type-poster .p-tag { background: none; color: var(--highlightOnDark); }
+.p-chips span { border-radius: 6px; }
+.p-warn { border-radius: 10px; }
+.a-badge { font-family: var(--serif); }
