@@ -81,3 +81,13 @@ em { color: var(--accent); }
 .p-chips span { border-radius: 6px; }
 .p-warn { border-radius: 10px; }
 .a-badge { font-family: var(--serif); }
+
+/* 포스터: 프리미엄 테마에서 여백이 커져 아래가 넘치지 않게 압축 */
+.p-title { font-size: 66px; margin-bottom: 18px; }
+.p-title::after { margin-top: 18px; }
+.p-chips { margin-bottom: 22px; }
+.p-steps { gap: 12px; }
+.p-step { padding: 18px 28px; }
+.p-step b { font-size: 40px; }
+.p-warn { margin-top: 18px; padding: 22px 28px; font-size: 34px; }
+.p-src { margin-top: 14px; font-size: 20px; }
